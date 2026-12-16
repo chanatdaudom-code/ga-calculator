@@ -360,6 +360,14 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
   <p>กรอกวันแรกของการมีประจำเดือนครั้งสุดท้าย (LMP) แล้วระบบจะคำนวณให้ทันที</p></div>
 </header>
 
+<div class="tabs" role="tablist" aria-label="เครื่องมือคำนวณ">
+  <button role="tab" id="t-anc" aria-selected="true" aria-controls="p-anc">จาก LMP</button>
+  <button role="tab" id="t-edc" aria-selected="false" aria-controls="p-edc">จาก EDC</button>
+  <button role="tab" id="t-us" aria-selected="false" aria-controls="p-us">จากอัลตราซาวด์</button>
+  <button role="tab" id="t-ogtt" aria-selected="false" aria-controls="p-ogtt">OGTT 100 กรัม</button>
+  <button role="tab" id="t-bmi" aria-selected="false" aria-controls="p-bmi">น้ำหนักและ BMI</button>
+</div>
+
 <section class="panel" aria-labelledby="h-main">
   <h2 id="h-main">ข้อมูลหลัก</h2>
   <div class="grid">
@@ -380,13 +388,7 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
   <div id="hero"><div class="empty">กรอก LMP เพื่อดูอายุครรภ์และกำหนดคลอด</div></div>
 </section>
 
-<div class="tabs" role="tablist" aria-label="เครื่องมือคำนวณ">
-  <button role="tab" id="t-anc" aria-selected="true" aria-controls="p-anc">นัดฝากครรภ์</button>
-  <button role="tab" id="t-us" aria-selected="false" aria-controls="p-us">จากอัลตราซาวด์</button>
-  <button role="tab" id="t-edc" aria-selected="false" aria-controls="p-edc">จาก EDC</button>
-  <button role="tab" id="t-ogtt" aria-selected="false" aria-controls="p-ogtt">OGTT 100 กรัม</button>
-  <button role="tab" id="t-bmi" aria-selected="false" aria-controls="p-bmi">น้ำหนักและ BMI</button>
-</div>
+
 
 <!-- ANC -->
 <section class="panel tabpanel" id="p-anc" role="tabpanel" aria-labelledby="t-anc">
@@ -542,7 +544,7 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
 </div>
 
 
-<footer><div>EDC-R4</div>
+<footer><div>EDC-R6</div>
   ใช้เพื่อช่วยคำนวณเท่านั้น ไม่ใช่การวินิจฉัยทางการแพทย์ ควรยืนยันกับแนวทางเวชปฏิบัติและดุลยพินิจของแพทย์เสมอ
   <br>กรอกวันที่เป็นปี ค.ศ. ในช่องปฏิทิน ระบบจะแสดงผลลัพธ์เป็นปี พ.ศ.
 </footer>
