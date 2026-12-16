@@ -343,6 +343,12 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
 @media(max-width:640px){#p-edc .edc-schedule-grid{grid-template-columns:minmax(0,1fr)}}
 #edc-schedule-layout{display:grid!important;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)!important;gap:16px;align-items:start}
 @media(max-width:640px){#edc-schedule-layout{grid-template-columns:minmax(0,1fr)!important}}
+
+#anc-activities,#edc-activities{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.hrbox .hr-head{margin-bottom:0;justify-content:center;flex-wrap:wrap}
+/* Bottom action bar */
+#p-anc > .hrbox,#p-edc > .hrbox{margin-top:16px;margin-bottom:0}
+#p-anc > .hrbox .hr-pop,#p-edc > .hrbox .hr-pop{top:auto;bottom:calc(100% + 8px)}
 </style>
 </head>
 <body>
@@ -392,21 +398,7 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
 
 <!-- ANC -->
 <section class="panel tabpanel" id="p-anc" role="tabpanel" aria-labelledby="t-anc">
-    <div class="hrbox">
-    <div class="hr-head">
-      <h2 class="hrtitle">High risk pregnancy</h2>
-      <button type="button" class="hr-btn" id="hr-open" aria-expanded="false" aria-controls="hr-pop">ดูเกณฑ์นัด</button>
-      
-<button type="button" class="btn" id="pih-open">ประเมินความเสี่ยง Preeclampsia</button>   
-<button type="button" class="btn" id="anc-guide-open">📋 แนวทาง ANC</button>
-
-    </div>
-    <div class="hr-pop" id="hr-pop" role="dialog" aria-label="เกณฑ์นัดตรวจ High risk pregnancy" hidden>
-      <div class="hr-pop-head"><b>เกณฑ์นัดตรวจ</b><button type="button" id="hr-close" aria-label="ปิด">&#10005;</button></div>
-      <div class="scroll" id="hr-rules"></div>
-    </div>
-    <div id="hr-out"></div>
-  </div>
+    
   <div class="anc-cols">
  
 
@@ -424,6 +416,22 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
   </aside>
   </div>
 
+  <div id="anc-activities" hidden><h2>กิจกรรม ณ วันที่มารับบริการ</h2><div id="anc-reminders"></div></div>
+  <div class="hrbox">
+    <div class="hr-head">
+      
+      <button type="button" class="hr-btn" id="hr-open" aria-expanded="false" aria-controls="hr-pop">ดูเกณฑ์นัด</button>
+      
+<button type="button" class="btn" id="pih-open">ประเมินความเสี่ยง Preeclampsia</button>   
+<button type="button" class="btn" id="anc-guide-open">📋 แนวทาง ANC</button>
+
+    </div>
+    <div class="hr-pop" id="hr-pop" role="dialog" aria-label="เกณฑ์นัดตรวจ High risk pregnancy" hidden>
+      <div class="hr-pop-head"><b>เกณฑ์นัดตรวจ</b><button type="button" id="hr-close" aria-label="ปิด">&#10005;</button></div>
+      <div class="scroll" id="hr-rules"></div>
+    </div>
+    
+  </div>
 </section>
 
 <!-- US -->
@@ -453,9 +461,12 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
   <div class="us-head"><h2>คำนวณอายุครรภ์จากกำหนดคลอด (EDC)</h2><img src="images/edc-family.jpg" alt="" width="130" height="98"></div>
   <h2>ข้อมูลหลัก</h2><div class="grid"><div><label for="edc-in">EDC (กำหนดคลอด)</label><input type="hidden" id="edc-in"><div class="be" id="edc-in-be"></div></div><div><label for="edc-svc">วันที่มารับบริการ</label><input type="hidden" id="edc-svc"><div class="be" id="edc-svc-be"></div></div></div>
   <div id="edc-out" class="panel" aria-live="polite"></div>
-  <div class="panel"><div class="hrbox">
+  <div class="panel"><div id="edc-schedule-layout" class="anc-cols edc-schedule-grid"><div class="anc-main"><div class="us-head"><h2>นัดครั้งต่อไป (นับจากวันที่มารับบริการ)</h2><img src="images/anc-doctor.jpg" alt="" width="170" height="96"></div><div class="scroll" id="edc-next"></div></div>
+  <aside class="popcard"><h3>นัดฝากครรภ์ตามแนวใหม่ (ตามอายุครรภ์)</h3><div class="scroll" id="edc-new"></div><p class="note">นัดฝากครรภ์ 8 ครั้งตามช่วงอายุครรภ์</p></aside></div></div>
+  <div id="edc-activities" hidden><h2>กิจกรรม ณ วันที่มารับบริการ</h2><div id="edc-reminders"></div></div>
+  <div class="hrbox">
     <div class="hr-head">
-      <h2 class="hrtitle">High risk pregnancy</h2>
+      
       <button type="button" class="hr-btn" id="edc-hr-open" aria-expanded="false" aria-controls="edc-hr-pop">ดูเกณฑ์นัด</button>
       
 <button type="button" class="btn" id="edc-pih-open">ประเมินความเสี่ยง Preeclampsia</button>   
@@ -466,9 +477,8 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
       <div class="hr-pop-head"><b>เกณฑ์นัดตรวจ</b><button type="button" id="edc-hr-close" aria-label="ปิด">&#10005;</button></div>
       <div class="scroll" id="edc-hr-rules"></div>
     </div>
-    <div id="edc-hr-out"></div>
-  </div><div id="edc-schedule-layout" class="anc-cols edc-schedule-grid"><div class="anc-main"><div class="us-head"><h2>นัดครั้งต่อไป (นับจากวันที่มารับบริการ)</h2><img src="images/anc-doctor.jpg" alt="" width="170" height="96"></div><div class="scroll" id="edc-next"></div></div>
-  <aside class="popcard"><h3>นัดฝากครรภ์ตามแนวใหม่ (ตามอายุครรภ์)</h3><div class="scroll" id="edc-new"></div><p class="note">นัดฝากครรภ์ 8 ครั้งตามช่วงอายุครรภ์</p></aside></div></div>
+    
+  </div>
 </section>
 
 <!-- OGTT -->
@@ -544,7 +554,7 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
 </div>
 
 
-<footer><div>EDC-R6</div>
+<footer><div>EDC-R10</div>
   ใช้เพื่อช่วยคำนวณเท่านั้น ไม่ใช่การวินิจฉัยทางการแพทย์ ควรยืนยันกับแนวทางเวชปฏิบัติและดุลยพินิจของแพทย์เสมอ
   <br>กรอกวันที่เป็นปี ค.ศ. ในช่องปฏิทิน ระบบจะแสดงผลลัพธ์เป็นปี พ.ศ.
 </footer>
@@ -573,6 +583,9 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
   /* ---------- hero ---------- */
   function renderHero(lmp,svc,h,isEDC){
     if(!h){ lmp=parse($("lmp").value); svc=parse($("svc").value); h=$("hero"); }
+    var activityPrefix=isEDC?"edc":"anc";
+    $(activityPrefix+"-activities").hidden=true;
+    $(activityPrefix+"-reminders").innerHTML="";
     echo("lmp","lmp-be"); echo("svc","svc-be");
 
     if(lmp==null){ h.innerHTML='<div class="empty">กรอก '+(isEDC?"EDC":"LMP")+' เพื่อดูอายุครรภ์และกำหนดคลอด</div>'; return; }
@@ -584,7 +597,8 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
     var pct=Math.min(100,d/280*100);
     var left=diffDays(edc,svc);
     var warn = d>7*42 ? '<div class="alert">อายุครรภ์เกิน 42 สัปดาห์ กรุณาตรวจสอบวันที่</div>' : "";
-    var rem=remindersHTML(d,lmp);
+    $(activityPrefix+"-reminders").innerHTML=remindersHTML(d,lmp);
+    $(activityPrefix+"-activities").hidden=false;
     var ticks=[0,13,28,40].map(function(w){return '<span style="left:'+(w*7/280*100)+'%">'+w+'</span>'}).join("");
     h.innerHTML=
       '<div class="hero"><div>'
@@ -599,7 +613,7 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
       +bigDate('กำหนดคลอด (EDC)',edc)
       +'<div class="kv"><span>รวมเป็นจำนวนวัน</span><b>'+d+' วัน</b></div>'
       +'<div class="kv"><span>'+(left>=0?'เหลืออีก':'เลยกำหนดมาแล้ว')+'</span><b>'+Math.abs(left)+' วัน</b></div>'
-      +'</div></div>'+rem+warn;
+      +'</div></div>'+warn;
   }
 
   /* ---------- reminders ---------- */
@@ -771,13 +785,7 @@ return '<div class="rem '+cls+'"><b>'
       rows+='<tr'+(on?' class="cur"':'')+'><td>'+r[0]+(on?' <span class="chip">ช่วงปัจจุบัน</span>':'')+'</td><td>ทุก '+r[3]+' สัปดาห์</td></tr>';
     });
     $(prefix+"-rules").innerHTML='<table><thead><tr><th>อายุครรภ์</th><th>นัดตรวจ</th></tr></thead><tbody>'+rows+'</tbody></table>';
-    var o=$(prefix+"-out");
-    if(d==null){ o.innerHTML='<div class="empty">กรอก '+(prefix==='edc-hr'?'EDC':'LMP')+' และวันที่มารับบริการ เพื่อคำนวณวันนัดอัตโนมัติ</div>'; return; }
-    if(d<0){ o.innerHTML='<div class="alert">วันที่มารับบริการอยู่ก่อน LMP กรุณาตรวจสอบวันที่</div>'; return; }
-    var iv=hrInterval(d), nt=add(svc,7*iv), f={t:nt,g:diffDays(nt,lmp),iv:iv};
-    o.innerHTML=
-      '<div class="bigdate"><div class="lbl">วันนัดครั้งต่อไป</div><div class="val">'+fmt(f.t,true)+' <span style="font-size:.8em">('+f.iv+(f.iv===1?' wk':' wks')+')</span></div>'
-      +'<div class="sub">GA ณ วันที่มารับบริการ '+gaText(d)+' ตามเกณฑ์นัดทุก '+f.iv+' สัปดาห์ (GA ณ วันนัด '+gaText(f.g)+')</div></div>';
+
   }
 
   function update(){
