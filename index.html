@@ -106,7 +106,7 @@ th.icn,td.icn{text-align:center}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-top:22px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
 .tabs button{flex:0 0 auto;font:inherit;font-weight:500;padding:10px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:44px}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tabpanel[hidden]{display:none}
+.tabpanel[hidden],section[hidden]{display:none!important}
 
 /* tables */
 .scroll{overflow-x:auto}
@@ -349,6 +349,21 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
 /* Bottom action bar */
 #p-anc > .hrbox,#p-edc > .hrbox{margin-top:16px;margin-bottom:0}
 #p-anc > .hrbox .hr-pop,#p-edc > .hrbox .hr-pop{top:auto;bottom:calc(100% + 8px)}
+
+/* R14 */
+.result-frame{position:relative;border:1.5px solid var(--pink);border-radius:16px;padding:20px 12px 12px;margin-top:26px}
+.result-title{position:absolute;top:-15px;left:14px;background:#d62a8a;color:white;border-radius:99px;padding:3px 14px;font-weight:700}
+.result-frame .hero{gap:10px;align-items:stretch;grid-template-columns:1.15fr 1fr}
+.result-frame .hero>div{padding:14px;border-radius:12px;background:var(--green-soft)}
+.result-frame .hero>div+div{background:var(--rose-soft)}
+.result-frame .ga-big,#us-out .ga-big{font-size:clamp(2.6rem,6vw,3.5rem)}
+.result-frame .bigdate .val{color:var(--navy);font-size:1.65rem}
+.result-frame .bigdate:last-child{border:0}
+.custom-visit{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;border:1px solid var(--pink);border-radius:14px;padding:12px;margin:0 0 16px}
+.custom-visit strong{color:var(--green);font-size:1.2rem}
+.custom-visit label{color:var(--pink);font-weight:700;font-size:1rem}
+#anc-next td:last-child{color:var(--green);font-weight:700}
+@media(max-width:480px){.result-frame .hero,.custom-visit{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -390,7 +405,7 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
   </div>
 </section>
 
-<section class="panel" aria-live="polite">
+<section class="panel result-frame" aria-live="polite"><div class="result-title">📅 ผลการคำนวณ</div>
   <div id="hero"><div class="empty">กรอก LMP เพื่อดูอายุครรภ์และกำหนดคลอด</div></div>
 </section>
 
@@ -453,14 +468,14 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
       </div>
     </div>
   </div>
-  <div id="us-out" style="margin-top:14px"></div>
+  <div style="margin-top:12px"><label for="us-svc">วันที่มารับบริการ</label><input type="hidden" id="us-svc"></div><div id="us-out" style="margin-top:14px"></div>
 </section>
 
 <!-- EDC -->
 <section class="panel tabpanel" id="p-edc" role="tabpanel" aria-labelledby="t-edc" hidden>
   <div class="us-head"><h2>คำนวณอายุครรภ์จากกำหนดคลอด (EDC)</h2><img src="images/edc-family.jpg" alt="" width="130" height="98"></div>
   <h2>ข้อมูลหลัก</h2><div class="grid"><div><label for="edc-in">EDC (กำหนดคลอด)</label><input type="hidden" id="edc-in"><div class="be" id="edc-in-be"></div></div><div><label for="edc-svc">วันที่มารับบริการ</label><input type="hidden" id="edc-svc"><div class="be" id="edc-svc-be"></div></div></div>
-  <div id="edc-out" class="panel" aria-live="polite"></div>
+  <div class="panel result-frame"><div class="result-title">📅 ผลการคำนวณ</div><div id="edc-out" aria-live="polite"></div></div>
   <div class="panel"><div id="edc-schedule-layout" class="anc-cols edc-schedule-grid"><div class="anc-main"><div class="us-head"><h2>นัดครั้งต่อไป (นับจากวันที่มารับบริการ)</h2><img src="images/anc-doctor.jpg" alt="" width="170" height="96"></div><div class="scroll" id="edc-next"></div></div>
   <aside class="popcard"><h3>นัดฝากครรภ์ตามแนวใหม่ (ตามอายุครรภ์)</h3><div class="scroll" id="edc-new"></div><p class="note">นัดฝากครรภ์ 8 ครั้งตามช่วงอายุครรภ์</p></aside></div></div>
   <div id="edc-activities" hidden><h2>กิจกรรม ณ วันที่มารับบริการ</h2><div id="edc-reminders"></div></div>
@@ -554,7 +569,7 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
 </div>
 
 
-<footer><div>EDC-R10</div>
+<footer><div>EDC-R15</div>
   ใช้เพื่อช่วยคำนวณเท่านั้น ไม่ใช่การวินิจฉัยทางการแพทย์ ควรยืนยันกับแนวทางเวชปฏิบัติและดุลยพินิจของแพทย์เสมอ
   <br>กรอกวันที่เป็นปี ค.ศ. ในช่องปฏิทิน ระบบจะแสดงผลลัพธ์เป็นปี พ.ศ.
 </footer>
@@ -579,7 +594,8 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
   function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function load(k){ try{ return localStorage.getItem(k)||""; }catch(e){ return ""; } }
 
-  function bigDate(label,t){ return '<div class="bigdate"><div class="lbl">'+label+'</div><div class="val">'+fmt(t)+'</div></div>'; }
+  function numericDate(t){var d=new Date(t);return d.getUTCDate()+"/"+(d.getUTCMonth()+1)+"/"+(d.getUTCFullYear()+543);}
+  function bigDate(label,t){ return '<div class="bigdate"><div class="lbl">'+label+'</div><div class="val">'+numericDate(t)+'</div></div>'; }
   /* ---------- hero ---------- */
   function renderHero(lmp,svc,h,isEDC){
     if(!h){ lmp=parse($("lmp").value); svc=parse($("svc").value); h=$("hero"); }
@@ -609,8 +625,7 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
       +'<div class="ticks">'+ticks+'</div>'
       +'<div class="sub" style="margin-top:2px">สัปดาห์ที่ 0 ถึง 40</div>'
       +'</div><div>'
-      +bigDate(isEDC?'LMP (คำนวณย้อนหลัง)':'LMP',lmp)
-      +bigDate('กำหนดคลอด (EDC)',edc)
+      +(isEDC?bigDate('EDC',edc)+bigDate('LMP (คำนวณได้)',lmp):bigDate('LMP',lmp)+bigDate('EDC',edc))
       +'<div class="kv"><span>รวมเป็นจำนวนวัน</span><b>'+d+' วัน</b></div>'
       +'<div class="kv"><span>'+(left>=0?'เหลืออีก':'เลยกำหนดมาแล้ว')+'</span><b>'+Math.abs(left)+' วัน</b></div>'
       +'</div></div>'+warn;
@@ -661,7 +676,7 @@ return '<div class="rem '+cls+'"><b>'
     else{
       var rows=""; for(var i=1;i<=6;i++){ var t=add(svc,7*i);
         var g = lmp!=null && diffDays(t,lmp)>=0 ? gaText(diffDays(t,lmp)) : "-";
-        rows+='<tr class="c'+i+'"><td>อีก '+i+' สัปดาห์</td><td>'+fmt(t)+'</td><td>'+g+'</td></tr>'; }
+        rows+='<tr class="c'+i+'"><td>อีก '+i+' สัปดาห์</td><td>'+(new Date(t).getUTCDate()+'/'+(new Date(t).getUTCMonth()+1)+'/'+(new Date(t).getUTCFullYear()+543))+'</td><td>'+g+'</td></tr>'; }
       a.innerHTML='<table><thead><tr><th>นัดใน</th><th>วันที่</th><th>อายุครรภ์ ณ วันนัด</th></tr></thead><tbody>'+rows+'</tbody></table>';
     }
     var n=$(prefix+"-new");
@@ -685,10 +700,10 @@ return '<div class="rem '+cls+'"><b>'
     var o=$("us-out");
     if(t==null||w===""){ setHTML(o,'<div class="empty">กรอกวันที่ตรวจและอายุครรภ์ที่ตรวจได้</div>'); return; }
     var days=(+w)*7+(+d||0);
-    var lmp=add(t,-days), edc=add(lmp,280), svc=parse($("svc").value);
+    var lmp=add(t,-days), edc=add(lmp,280), svc=parse($("us-svc").value);
     var html='<div class="kv"><span>LMP ที่คำนวณได้</span><b>'+fmt(lmp)+'</b></div>'
       +'<div class="kv"><span>กำหนดคลอด (EDC)</span><b>'+fmt(edc)+'</b></div>';
-    if(svc!=null&&diffDays(svc,lmp)>=0) html+='<div class="kv"><span>อายุครรภ์ (GA) ณ วันที่มารับบริการ</span><b>'+gaText(diffDays(svc,lmp))+'</b></div>';
+    if(svc!=null&&diffDays(svc,lmp)>=0){var g=diffDays(svc,lmp);html='<div class="hero"><div><div class="galbl">อายุครรภ์ (GA) ณ วันที่มารับบริการ</div><div class="ga-big">'+Math.floor(g/7)+'<small>สัปดาห์</small>'+(g%7)+'<small>วัน</small></div></div><div>'+html+'</div></div>';}
     html+='<p style="margin:12px 0 0"><button class="btn" id="us-use">ใช้ LMP นี้เป็นข้อมูลหลัก</button></p>';
     setHTML(o,html);
     $("us-use").onclick=function(){ setLMP(lmp); };
@@ -728,7 +743,7 @@ return '<div class="rem '+cls+'"><b>'
       html+='<div style="margin:16px 0 4px" class="sub">น้ำหนักที่เหมาะสม ณ วันที่มารับบริการ (อายุครรภ์ '+gaText(diffDays(svc,lmp))+')</div>'
         +'<div class="range">'+lo.toFixed(2)+' ถึง '+hi.toFixed(2)+' กก.</div>';
     } else {
-      html+='<div class="alert">กรอก LMP และวันที่มารับบริการด้านบน เพื่อดูน้ำหนักที่เหมาะสมตามอายุครรภ์</div>';
+      html+='<div class="alert">กรอก LMP และวันที่มารับบริการในเมนู จาก LMP เพื่อดูน้ำหนักที่เหมาะสมตามอายุครรภ์</div>';
     }
     html+='<div style="margin:16px 0 4px" class="sub">น้ำหนักที่ควรเพิ่มขึ้นตลอดการตั้งครรภ์ ('+c.total[0]+' ถึง '+c.total[1]+' กก.)</div>'
       +'<div class="range">'+(w+c.total[0]).toFixed(2)+' ถึง '+(w+c.total[1]).toFixed(2)+' กก. <span class="sub">ณ ครบกำหนด</span></div>'
@@ -796,7 +811,7 @@ return '<div class="rem '+cls+'"><b>'
   /* ---------- tabs ---------- */
   var tabs=document.querySelectorAll('[role="tab"]');
   function show(id){
-    var edcMode=id==="t-edc";
+    var edcMode=id!=="t-anc";
     $("h-main").closest("section").hidden=edcMode;
     $("hero").closest("section").hidden=edcMode;
     tabs.forEach(function(b){
@@ -865,7 +880,8 @@ return '<div class="rem '+cls+'"><b>'
   }
   function setDateVal(id,v){ var h=$(id); h.value=v||""; if(h._sync) h._sync(v); }
 
-  ["lmp","svc","us-date","edc-in","edc-svc"].forEach(initDateSel);
+  ["lmp","svc","us-date","edc-in","edc-svc","us-svc"].forEach(initDateSel);
+  setDateVal("us-svc",todayStr());
   setDateVal("svc",todayStr()); setDateVal("edc-svc",todayStr());
   var saved=load("ga_lmp"); if(saved) setDateVal("lmp",saved);
   update();
