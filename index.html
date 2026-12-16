@@ -329,10 +329,20 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
 #p-edc .ga-big{font-size:clamp(2.6rem,6vw,3.5rem)}
 #p-edc .hr-head{flex-wrap:wrap}
 #p-edc .hr-pop{top:100%}
+#p-edc .anc-main{min-width:0}
+#p-edc .anc-main .us-head img{width:170px;max-width:32%}
 #p-edc #edc-next td:last-child{font-weight:700;color:var(--green);font-size:1.15rem}
 #p-edc label[for="edc-in"]{color:var(--red);font-size:1.15rem;font-weight:700}
 #p-edc .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:480px){#p-edc .grid{grid-template-columns:1fr}}
+/* EDC layout: desktop two columns, mobile stacked — EDC-R4 */
+#p-edc .edc-schedule-grid{display:grid !important;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+#p-edc .edc-schedule-grid > *{min-width:0;margin:0}
+#p-edc .edc-schedule-grid th,#p-edc .edc-schedule-grid td{white-space:normal;padding:8px 6px}
+#p-edc #edc-next td:last-child{font-size:1rem}
+@media(max-width:640px){#p-edc .edc-schedule-grid{grid-template-columns:minmax(0,1fr)}}
+#edc-schedule-layout{display:grid!important;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)!important;gap:16px;align-items:start}
+@media(max-width:640px){#edc-schedule-layout{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -455,8 +465,8 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
       <div class="scroll" id="edc-hr-rules"></div>
     </div>
     <div id="edc-hr-out"></div>
-  </div><div class="us-head"><h2>นัดครั้งต่อไป (นับจากวันที่มารับบริการ)</h2><img src="images/anc-doctor.jpg" alt="" width="170" height="96"></div><div class="scroll" id="edc-next"></div></div>
-  <aside class="panel popcard"><h3>นัดฝากครรภ์ตามแนวใหม่ (ตามอายุครรภ์)</h3><div class="scroll" id="edc-new"></div><p class="note">นัดฝากครรภ์ 8 ครั้งตามช่วงอายุครรภ์</p></aside>
+  </div><div id="edc-schedule-layout" class="anc-cols edc-schedule-grid"><div class="anc-main"><div class="us-head"><h2>นัดครั้งต่อไป (นับจากวันที่มารับบริการ)</h2><img src="images/anc-doctor.jpg" alt="" width="170" height="96"></div><div class="scroll" id="edc-next"></div></div>
+  <aside class="popcard"><h3>นัดฝากครรภ์ตามแนวใหม่ (ตามอายุครรภ์)</h3><div class="scroll" id="edc-new"></div><p class="note">นัดฝากครรภ์ 8 ครั้งตามช่วงอายุครรภ์</p></aside></div></div>
 </section>
 
 <!-- OGTT -->
@@ -532,7 +542,7 @@ footer{margin-top:26px;font-size:.82rem;color:var(--muted)}
 </div>
 
 
-<footer>
+<footer><div>EDC-R4</div>
   ใช้เพื่อช่วยคำนวณเท่านั้น ไม่ใช่การวินิจฉัยทางการแพทย์ ควรยืนยันกับแนวทางเวชปฏิบัติและดุลยพินิจของแพทย์เสมอ
   <br>กรอกวันที่เป็นปี ค.ศ. ในช่องปฏิทิน ระบบจะแสดงผลลัพธ์เป็นปี พ.ศ.
 </footer>
